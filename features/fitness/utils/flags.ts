@@ -1,0 +1,51 @@
+import { EquipmentRequired, MuscleGroup } from "../types";
+
+export const equipmentList: { value: EquipmentRequired; label: string }[] = [
+  { value: EquipmentRequired.None, label: "None" },
+  { value: EquipmentRequired.Barbell, label: "Barbell" },
+  { value: EquipmentRequired.Dumbbell, label: "Dumbbell" },
+  { value: EquipmentRequired.Kettlebell, label: "Kettlebell" },
+  { value: EquipmentRequired.ResistanceBand, label: "Resistance Band" },
+  { value: EquipmentRequired.Cable, label: "Cable" },
+  { value: EquipmentRequired.MedicineBall, label: "Medicine Ball" },
+  { value: EquipmentRequired.PlyoBox, label: "Plyo Box" },
+  { value: EquipmentRequired.TRX, label: "TRX" },
+  { value: EquipmentRequired.FoamRoller, label: "Foam Roller" },
+  { value: EquipmentRequired.BattleRope, label: "Battle Rope" },
+  { value: EquipmentRequired.Sled, label: "Sled" },
+  { value: EquipmentRequired.Rower, label: "Rower" },
+];
+
+export const muscleGroupList: { value: MuscleGroup; label: string }[] = [
+  { value: MuscleGroup.None, label: "None" },
+  { value: MuscleGroup.Chest, label: "Chest" },
+  { value: MuscleGroup.Back, label: "Back" },
+  { value: MuscleGroup.Shoulders, label: "Shoulders" },
+  { value: MuscleGroup.Biceps, label: "Biceps" },
+  { value: MuscleGroup.Triceps, label: "Triceps" },
+  { value: MuscleGroup.Forearms, label: "Forearms" },
+  { value: MuscleGroup.Quadriceps, label: "Quadriceps" },
+  { value: MuscleGroup.Hamstrings, label: "Hamstrings" },
+  { value: MuscleGroup.Glutes, label: "Glutes" },
+  { value: MuscleGroup.Calves, label: "Calves" },
+  { value: MuscleGroup.Core, label: "Core" },
+  { value: MuscleGroup.FullBody, label: "Full Body" },
+];
+
+export const equipmentLabels = (flags: number): string[] => {
+  if (flags === 0) return ["None"];
+  return equipmentList
+    .filter((e) => e.value !== EquipmentRequired.None && (flags & e.value) !== 0)
+    .map((e) => e.label);
+};
+
+export const muscleGroupLabels = (flags: number): string[] => {
+  if (flags === 0) return ["None"];
+  return muscleGroupList
+    .filter((m) => m.value !== MuscleGroup.None && (flags & m.value) !== 0)
+    .map((m) => m.label);
+};
+
+export const toggleFlag = (current: number, flag: number): number => {
+  return (current & flag) !== 0 ? current & ~flag : current | flag;
+};

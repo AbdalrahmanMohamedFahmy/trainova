@@ -1,0 +1,23 @@
+// import { NextResponse } from "next/server";
+// import type { NextRequest } from "next/server";
+
+// export function middleware(req: NextRequest) {
+//   const token = req.cookies.get("token")?.value;
+
+//   // لو مفيش توكن → حوّله على صفحة اللوجين
+//   if (!token && req.nextUrl.pathname !== "/login") {
+//     return NextResponse.redirect(new URL("/login", req.url));
+//   }
+
+//   // لو عنده توكن وموجود في صفحة login → حوّله للصفحة الرئيسية
+//   if (token && req.nextUrl.pathname === "/login") {
+//     return NextResponse.redirect(new URL("/", req.url));
+//   }
+
+//   return NextResponse.next();
+// }
+// export const config = {
+//   matcher: [
+//     "/((?!_next|api|static|favicon.ico).*)",
+//   ],
+// };

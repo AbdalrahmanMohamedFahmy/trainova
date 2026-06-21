@@ -1,0 +1,11 @@
+export { default as ExecutiveOverview } from "./ExecutiveOverview";
+export { default as TeamForm } from "./TeamForm";
+export { default as LastMatchSummary } from "./LastMatchSummary";
+export { default as SquadAvailability } from "./SquadAvailability";
+export { default as TopPerformers } from "./TopPerformers";
+export { default as AttentionCenter } from "./AttentionCenter";
+export { default as TeamPerformanceTrends } from "./TeamPerformanceTrends";
+export { default as DashboardTacticalInsights } from "./DashboardTacticalInsights";
+export { default as PositionPerformance } from "./PositionPerformance";
+export { default as QuickActions } from "./QuickActions";
+export { default as CoachPriorities } from "./CoachPriorities";

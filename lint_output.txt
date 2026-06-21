@@ -1,0 +1,36 @@
+
+E:\grad-project\trainova\app\(auth)\login\page.tsx
+   9:10  warning  'useMutation' is defined but never used  @typescript-eslint/no-unused-vars
+  11:8   warning  'toast' is defined but never used        @typescript-eslint/no-unused-vars
+
+E:\grad-project\trainova\app\components\Head-coach\Card.tsx
+  1:10  warning  'Progress' is defined but never used  @typescript-eslint/no-unused-vars
+
+E:\grad-project\trainova\app\components\Head-coach\SummaryCards.tsx
+  4:3  warning  'Goal' is defined but never used        @typescript-eslint/no-unused-vars
+  8:3  warning  'LayoutGrid' is defined but never used  @typescript-eslint/no-unused-vars
+
+E:\grad-project\trainova\app\components\Video-analysis\Dropzone.tsx
+   4:34  warning  'X' is defined but never used                                    @typescript-eslint/no-unused-vars
+   8:20  warning  'setProgress' is assigned a value but never used                 @typescript-eslint/no-unused-vars
+   9:26  warning  'setUploadComplete' is assigned a value but never used           @typescript-eslint/no-unused-vars
+  12:31  warning  'e' is defined but never used                                    @typescript-eslint/no-unused-vars
+  12:34  error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  38:24  warning  'e' is defined but never used                                    @typescript-eslint/no-unused-vars
+  64:58  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+E:\grad-project\trainova\app\components\Video-analysis\PlayerCard.tsx
+  25:3  warning  'dangerLevel' is defined but never used  @typescript-eslint/no-unused-vars
+
+E:\grad-project\trainova\app\components\Video-analysis\StrengthAndWeaknessCard.tsx
+  5:9  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+E:\grad-project\trainova\app\providers.tsx
+  4:10  warning  'PropsWithChildren' is defined but never used  @typescript-eslint/no-unused-vars
+
+E:\grad-project\trainova\app\video-analysis\[reportId]\players\page.tsx
+  1:8   warning  'CircularProgress' is defined but never used  @typescript-eslint/no-unused-vars
+  3:10  warning  'cn' is defined but never used                @typescript-eslint/no-unused-vars
+
+✖ 17 problems (3 errors, 14 warnings)
+

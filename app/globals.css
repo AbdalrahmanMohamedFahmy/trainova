@@ -1,0 +1,234 @@
+/* ============================================================
+   GLOBAL STYLES — TRAINOVA DESIGN SYSTEM (UPDATED)
+   Stack: Next.js + Tailwind v4 + shadcn/ui
+   Theme: Dark-first SaaS (Medical / Sports Dashboard)
+   ============================================================ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   THEME TOKENS
+   ============================================================ */
+
+@theme inline {
+  --color-primarytx: var(--primarytx);
+  --color-secondarytx: var(--secondarytx);
+  --color-mutedtx: var(--mutedtx);
+  --color-activetx: var(--activetx);
+
+  --color-primarybg: var(--primarybg);
+  --color-secondarybg: var(--secondarybg);
+  --color-surfacebg: var(--surfacebg);
+  --color-elevatedbg: var(--elevatedbg);
+  --color-glassbg: var(--glassbg);
+  --color-activebg: var(--activebg);
+
+  --color-border: var(--border);
+  --color-border-soft: var(--border-soft);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info:var(--info);
+
+  --radius: 0.75rem;
+}
+
+/* ============================================================
+   LIGHT MODE
+   ============================================================ */
+
+:root {
+  /* TEXT */
+  --primarytx: oklch(0.18 0.03 265);
+  --secondarytx: oklch(0.35 0.02 265);
+  --mutedtx: oklch(0.55 0.02 265);
+  --activetx: oklch(0.78 0.16 162);
+
+  /* BACKGROUNDS */
+  --primarybg: oklch(0.98 0.005 265);
+  --secondarybg: oklch(0.95 0.008 265);
+  --surfacebg: oklch(0.92 0.01 265);
+  --elevatedbg: oklch(0.89 0.015 265);
+  --glassbg: oklch(1 0 0 / 0.6);
+  --activebg: oklch(0.78 0.16 162 / 0.15);
+
+  /* STATES */
+  --success: oklch(0.72 0.16 162);
+  --warning: oklch(0.82 0.17 85);
+  --danger: oklch(0.65 0.22 25);
+  --info:oklch(0.71 0.16 254);
+
+  /* UI */
+  --border: oklch(0.82 0.01 265);
+  --border-soft: oklch(0.9 0.005 265);
+}
+
+/* ============================================================
+   DARK MODE
+   ============================================================ */
+
+.dark {
+  --primarytx: oklch(0.98 0 0);
+  --secondarytx: oklch(0.85 0.02 260);
+  --mutedtx: oklch(0.65 0.02 260);
+  --activetx: oklch(0.78 0.16 162);
+
+
+  --primarybg: oklch(0.13 0.04 265);
+  --secondarybg: oklch(0.18 0.04 265);
+  --surfacebg: oklch(0.22 0.035 265);
+  --elevatedbg: oklch(0.26 0.035 265);
+  --glassbg: oklch(0.2 0.03 265 / 0.6);
+  --activebg: oklch(0.78 0.16 162 / 0.2);
+
+  --success: oklch(0.72 0.16 162);
+  --warning: oklch(0.82 0.17 85);
+  --danger: oklch(0.65 0.22 25);
+  --info:oklch(0.71 0.16 254);
+
+  --border: oklch(0.35 0.03 260);
+  --border-soft: oklch(0.3 0.02 260);
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+
+@layer base {
+  * {
+    @apply border-border outline-none;
+  }
+
+  body {
+    @apply bg-primarybg text-primarytx;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  h1 { @apply text-3xl font-bold tracking-tight; }
+  h2 { @apply text-2xl font-semibold; }
+  h3 { @apply text-lg font-semibold; }
+
+  p  { @apply text-sm text-secondarytx leading-relaxed; }
+}
+
+/* ============================================================
+   COMPONENTS
+   ============================================================ */
+
+@layer components {
+
+  /* =========================
+     CARDS
+     ========================= */
+
+  .card {
+    @apply bg-surfacebg border border-border rounded-2xl p-5 transition-all duration-300;
+  }
+
+  .card-elevated {
+    @apply bg-elevatedbg border border-border rounded-2xl p-5 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.6)];
+  }
+
+  .card-glass {
+    @apply backdrop-blur-xl bg-glassbg border border-white/10 rounded-2xl p-5;
+  }
+
+  .card-hover {
+    @apply hover:border-white/20 hover:shadow-[0_0_30px_-10px_rgba(16,185,129,0.25)];
+  }
+
+  /* =========================
+     BUTTONS
+     ========================= */
+
+  .btn {
+    @apply px-4 py-2 rounded-xl text-sm font-medium transition-all;
+  }
+
+  .btn-primary {
+    @apply bg-[var(--success)] text-white hover:opacity-90 px-4 py-2 rounded-xl ; 
+  }
+
+  .btn-secondary {
+    @apply bg-white/10 text-white hover:bg-white/20 px-4 py-2 rounded-xl ;
+  }
+
+  .btn-ghost {
+    @apply text-white/70 hover:text-white;
+  }
+
+  /* =========================
+     BADGES
+     ========================= */
+
+  .badge {
+    @apply text-xs px-2 py-1 rounded-md font-medium;
+  }
+
+  .badge-success {
+    @apply bg-emerald-500/10 border border-emerald-500 rounded text-emerald-400;
+  }
+  .badge-secondary {
+    @apply bg-white/10 border border-white/20 rounded text-white/70;
+  }
+
+  .badge-warning {
+    @apply bg-yellow-500/10 border border-yellow-500 rounded   text-yellow-400;
+  }
+
+  .badge-danger {
+    @apply bg-red-500/10 border border-red-500 rounded text-red-400;
+  }
+
+  .badge-info {
+    @apply bg-blue-500/10 border border-blue-500 rounded text-blue-400;
+  }
+
+  /* =========================
+     PROGRESS
+     ========================= */
+
+  .progress-bar {
+    @apply w-full h-2 bg-white/10 rounded-full overflow-hidden;
+  }
+
+  .progress-value {
+    @apply h-full bg-[var(--success)] rounded-full transition-all duration-500;
+  }
+
+  /* =========================
+     SIDEBAR
+     ========================= */
+
+  .sidebar-active {
+    @apply bg-[var(--activebg)] text-[var(--activetx)] border-l-2 border-[var(--success)];
+  }
+
+  /* =========================
+     LABELS
+     ========================= */
+
+  .label {
+    @apply text-xs text-mutedtx  tracking-wider;
+  }
+
+  /* =========================
+     TIMELINE
+     ========================= */
+
+  .timeline-dot {
+    @apply w-2.5 h-2.5 rounded-full bg-white/30;
+  }
+
+  .timeline-dot-active {
+    @apply bg-[var(--success)];
+  }
+}
+
